@@ -4,7 +4,17 @@
 <main class="flex-shrink-0 container-fluid">
   <div class="row">
     <section class="col-md-8 col-sm-12">
-      <h2>Posts</h2>
+      <div class="row">
+        <div class="col d-flex justify-content-end mt-2 mb-2">
+          <span class="text-left">Sort by:</span>
+          <button id="sortByDate" class="btn btn-secondary btn-sm ml-2">Date <span class="fa fa-sm d-none"
+              aria-hidden="true"></span></button>
+          <button class="btn btn-secondary btn-sm ml-2">Author <span class="fa fa-sm d-none"
+              aria-hidden="true"></span></button>
+          <button class="btn btn-secondary btn-sm ml-2">Title <span class="fa fa-sm d-none"
+              aria-hidden="true"></span></button>
+        </div>
+      </div>
       ${Object.values(scope.posts).map(post =>
       `<div class="card mb-3">
         <div class="card-header">${post.publish_date}</div>

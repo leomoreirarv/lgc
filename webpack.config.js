@@ -7,9 +7,9 @@ const PROD = path.resolve(__dirname, 'dist');
 
 module.exports = {
   context: SOURCE,
-  entry: {
-    main: './index.ts'
-  },
+  entry: [
+    './index.ts'
+  ],
   output: {
     filename: '[name].bundle.js',
     path: PROD
@@ -45,11 +45,18 @@ module.exports = {
         use: 'raw-loader'
       },
       {
+        test: /\.(woff|woff2|ttf|svg|eot)$/,
+        loader: 'url-loader'
+      },
+      {
         test: /\.(scss)$/,
         use: [{
           loader: 'style-loader', // inject CSS to page
         }, {
           loader: 'css-loader', // translates CSS into CommonJS modules
+          options: {
+            sourceMap: true
+          }
         }, {
           loader: 'postcss-loader', // Run post css actions
           options: {
@@ -60,7 +67,11 @@ module.exports = {
               ];
             }
           }
-        }, {
+        },
+        {
+          loader: 'resolve-url-loader'
+        }, 
+        {
           loader: 'sass-loader' // compiles Sass to CSS
         }]
       }
@@ -69,17 +80,19 @@ module.exports = {
   devtool: 'cheap-module-source-map',
   externals: {
     bootstrap: {
-      // Util: 'Util',
-      // Alert: 'Alert',
+      jQuery: 'jquery',
+      $: 'jquery',
+      Util: 'Util',
+      Alert: 'Alert',
       Button: 'Button',
-      // Carousel: 'Carousel',
-      // Collapse: 'Collapse',
-      // Dropdown: 'Dropdown',
-      // Modal: 'Modal',
+      Carousel: 'Carousel',
+      Collapse: 'Collapse',
+      Dropdown: 'Dropdown',
+      Modal: 'Modal',
       Popover: 'Popover',
-      // Scrollspy: 'Scrollspy',
-      // Tab: 'Tab',
-      // Tooltip: 'Tooltip'
+      Scrollspy: 'Scrollspy',
+      Tab: 'Tab',
+      Tooltip: 'Tooltip'
     }
   },
   devServer: {
