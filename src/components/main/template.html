@@ -4,7 +4,18 @@
 <main class="flex-shrink-0 container-fluid">
   <div class="row">
     <section class="col-md-8 col-sm-12">
-      <h1>Content</h1>
+      <h2>Posts</h2>
+      ${Object.values(scope.posts).map(post =>
+      `<div class="card mb-3">
+        <div class="card-header">${post.publish_date}</div>
+        <div class="card-body">
+          <h5 class="card-title">${post.title}</h5>
+          <h6 class="card-subtitle">${post.author}</h6>
+          <p class="card-text">${post.description}</p>
+          <a href="#" class="card-link">View Post</a>
+        </div>
+      </div>`
+      ).join('')}
     </section>
     <aside class="col-md-4 d-none d-md-block d-lg-block d-xl-block border-left">
       <p>Content</p>

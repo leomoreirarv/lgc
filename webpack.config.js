@@ -2,23 +2,23 @@ const path = require('path');
 const webpack = require('webpack');
 const htmlWebpackPlugin = require('html-webpack-plugin');
 
-const ROOT = path.resolve(__dirname, 'src');
-const DESTINATION = path.resolve(__dirname, 'dist');
+const SOURCE = path.resolve(__dirname, 'src');
+const PROD = path.resolve(__dirname, 'dist');
 
 module.exports = {
-  context: ROOT,
+  context: SOURCE,
   entry: {
-    main: './main.ts'
+    main: './index.ts'
   },
   output: {
     filename: '[name].bundle.js',
-    path: DESTINATION
+    path: PROD
   },
   watch: true,
   resolve: {
     extensions: ['.ts', '.js', '.html', '.scss'],
     modules: [
-      ROOT,
+      SOURCE,
       'node_modules'
     ]
   },
@@ -83,12 +83,12 @@ module.exports = {
     }
   },
   devServer: {
-    contentBase: ROOT,
+    contentBase: SOURCE,
     watchContentBase: true
   },
   plugins: [
     new htmlWebpackPlugin({
-      title: 'LetsGetChecked Blog'
+      template: './index.html'
     })
   ]
 };
