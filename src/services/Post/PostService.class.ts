@@ -1,7 +1,9 @@
+import { IPost } from '../../components/PostList/IPost';
+
 export default abstract class PostService {
   static readonly BASEURL: string = 'http://localhost:9001';
 
-  static loadAllPosts(): Promise<Object[]> {
+  static loadAllPosts(): Promise<IPost[]> {
     const ENDPOINT = '/posts';
     return fetch(this.BASEURL.concat(ENDPOINT), {
       method: 'GET'
