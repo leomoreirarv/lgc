@@ -2,11 +2,19 @@ import 'index.scss';
 import 'bootstrap';
 import MainPage from './views/pages/main/MainPage.class';
 import PostPage from './views/pages/post/PostPage.class';
-import Router from './Router.class';
+import Router from './helper/Router.class';
 import { Routes } from './enums/Routes.emum';
+import IScope from './IScope';
 
-const mainPage = new MainPage();
-const postPage = new PostPage();
+const scope: IScope = {
+  pageTitle: 'LetsGetChecked',
+  pageFooter: 'LetsGetChecked (C) Technical Assestment by Leonardo Moreira',
+  posts: [],
+  selected: null
+};
+
+const mainPage = new MainPage(scope);
+const postPage = new PostPage(scope);
 
 const router = new Router();
 

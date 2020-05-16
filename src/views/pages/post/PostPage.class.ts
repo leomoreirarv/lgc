@@ -1,21 +1,22 @@
 import { IPage } from './../IPage';
 import IScope from '../../../IScope';
 import PostDetailView from '../../factories/PostDetail/PostDetailView.class';
+import { IRoute } from '../../../helper/IRoute';
 export default class PostPage implements IPage {
-  async init() {
-    const scope: IScope = await this._scopeBuilder();
 
-    const postDetailView = new PostDetailView(scope);
-    await postDetailView.init();
+  scope: IScope;
+  detail: CustomEventInit<IRoute>;
 
-    document.title = scope.pageTitle;
+  constructor(_scope: IScope, ) {
+    this.scope = _scope;
   }
 
-  private async _scopeBuilder() {
-    return <IScope>{
-      pageTitle: 'LetsGetChecked',
-      pageFooter: 'LetsGetChecked (C) Technical Assestment by Leonardo Moreira',
-      posts: []
-    };
+  async init(_detail: CustomEventInit<IRoute> = {}) {
+    this.detail = _detail;
+    console.log(this.detail);
+    const postDetailView = new PostDetailView(this.scope);
+    await postDetailView.init();
+
+    document.title = this.scope.pageTitle;
   }
 }

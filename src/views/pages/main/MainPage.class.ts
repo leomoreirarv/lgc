@@ -5,23 +5,31 @@ import { BlogEvents } from '../../../enums/BlogEvents.enum';
 import PostService from '../../../services/Post/PostService.class';
 import PostListView from '../../factories/PostList/PostListView.class';
 import { IPage } from '../IPage';
+import { IRoute } from '../../../helper/IRoute';
 
 export default class MainPage implements IPage {
+  scope: IScope;
+  detail: CustomEventInit<IRoute>;
 
-  async init() {
-    const scope: IScope = await this._scopeBuilder();
+  constructor(_scope: IScope, ) {
+    this.scope = _scope;
+  }
 
-    const mainView = new MainView(scope);
-    const sortView = new SortView(scope);
-    const postView = new PostListView(scope);
+  async init(_detail: CustomEventInit<IRoute> = {}) {
+    this.detail = _detail;
+    this.scope = Object.assign(this.scope, await this._scopeBuilder());
+
+    const mainView = new MainView(this.scope);
+    const sortView = new SortView(this.scope);
+    const postView = new PostListView(this.scope);
 
     await mainView.init();
     await sortView.init();
     await postView.init();
 
-    document.title = scope.pageTitle;
+    document.title = this.scope.pageTitle;
 
-    window.addEventListener(BlogEvents.POSTLISTUPDATE, (e: CustomEvent) => {
+    window.addEventListener(BlogEvents.POSTISTUPDATE, (e: CustomEvent) => {
       postView.templateLoader(e.detail);
     });
   }

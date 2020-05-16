@@ -58,7 +58,7 @@ export default class SortView extends ViewBuilder {
   private _btnSortClickHandler(sortType: SortType, event: MouseEvent) {
     this.sortOrder === SortOrder.desc ? this.sortDesc(sortType) : this._sortByDateAsc(sortType);
     this.buttonsStyle(event);
-    window.dispatchEvent(new CustomEvent<IScope>(BlogEvents.POSTLISTUPDATE, { detail: this.scope }));
+    window.dispatchEvent(new CustomEvent<IScope>(BlogEvents.POSTISTUPDATE, { detail: this.scope }));
     this.sortOrder === SortOrder.desc ? this.sortOrder = SortOrder.asc : this.sortOrder = SortOrder.desc;
   }
 

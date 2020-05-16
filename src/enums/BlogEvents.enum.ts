@@ -1,5 +1,5 @@
 export enum BlogEvents {
-  POSTLISTUPDATE = 'POSTLISTUPDATE',
+  POSTISTUPDATE = 'POSTISTUPDATE',
   ONNAVIGATE = 'ONNAVIGATE',
   ONPOPSTATE = 'popstate',
   ONLOAD = 'load'

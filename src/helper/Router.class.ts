@@ -1,7 +1,7 @@
-import { IPage } from './views/pages/IPage';
-import { Routes } from './enums/Routes.emum';
+import { IPage } from '../views/pages/IPage';
+import { Routes } from '../enums/Routes.emum';
 import { IRoute } from './IRoute';
-import { BlogEvents } from './enums/BlogEvents.enum';
+import { BlogEvents } from '../enums/BlogEvents.enum';
 
 export default class Router {
   routes: IRoute[] = [];
@@ -35,7 +35,7 @@ export default class Router {
 
     if (!hash) {
       const defaultRoute = this.routes.filter(route => route.isDefault)[0];
-      defaultRoute.page.init();
+      defaultRoute.page.init({});
       window.history.pushState({ route: defaultRoute.route }, null, defaultRoute.path);
     } else {
 
@@ -44,8 +44,8 @@ export default class Router {
       const id = this.getIdFromHash(slug);
 
       const currentRoute = this.routes.filter(r => (r.route).toString() === route)[0];
-      currentRoute.page.init();
       const eventData: CustomEventInit<IRoute> = this.customEventInitBuilder(slug, id, `#/${route}/${slug}`, currentRoute.page, false);
+      currentRoute.page.init(eventData);
       history.pushState({ route: route, detail: eventData.detail }, null, eventData.detail.path);
     }
   }

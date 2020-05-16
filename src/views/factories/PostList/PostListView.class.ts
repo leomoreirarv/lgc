@@ -1,7 +1,7 @@
 import ViewBuilder from '../ViewBuilder/ViewBuilder.class';
 import { BlogEvents } from '../../../enums/BlogEvents.enum';
 import { Routes } from '../../../enums/Routes.emum';
-import { IRoute } from '../../../IRoute';
+import { IRoute } from '../../../helper/IRoute';
 
 export default class PostListView extends ViewBuilder {
   constructor(scope: Object = { posts: [] }) {
