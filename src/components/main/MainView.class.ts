@@ -1,4 +1,3 @@
-import './main.scss';
 import ViewBuilder from '../../ViewBuilder/ViewBuilder.class';
 
 export default class MainView extends ViewBuilder {

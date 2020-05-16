@@ -1,8 +1,8 @@
 import ViewBuilder from '../../ViewBuilder/ViewBuilder.class';
-import { SortOrder } from './SortOrder.enum';
+import { SortOrder } from '../../enums/SortOrder.enum';
 import IScope from '../../IScope';
-import { SortType } from './SortType.enum';
-import { BlogEvents } from '../../BlogEvents';
+import { SortType } from '../../enums/SortType.enum';
+import { BlogEvents } from '../../enums/BlogEvents.enum';
 
 export default class SortView extends ViewBuilder {
   scope: IScope;

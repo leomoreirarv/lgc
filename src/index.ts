@@ -5,7 +5,7 @@ import PostListView from './components/PostList/PostListView.class';
 import SortView from './components/Sort/SortView.class';
 import PostService from './services/Post/PostService.class';
 import IScope from './IScope';
-import { BlogEvents } from './BlogEvents';
+import { BlogEvents } from './enums/BlogEvents.enum';
 
 async function initViews() {
   const scope: IScope = await scopeBuilder();
