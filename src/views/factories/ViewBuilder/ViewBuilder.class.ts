@@ -1,4 +1,4 @@
-import TemplateService from '../services/Template/TemplateService.class';
+import TemplateService from '../../../services/Template/TemplateService.class';
 
 export default abstract class ViewBuilder {
 

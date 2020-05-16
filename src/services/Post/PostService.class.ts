@@ -1,4 +1,4 @@
-import { IPost } from '../../components/PostList/IPost';
+import { IPost } from '../../views/factories/PostList/IPost';
 
 export default abstract class PostService {
   static readonly BASEURL: string = 'http://localhost:9001';

@@ -1,4 +1,4 @@
-import { IPost } from './components/PostList/IPost';
+import { IPost } from './views/factories/PostList/IPost';
 
 export default interface IScope {
   pageTitle: string;

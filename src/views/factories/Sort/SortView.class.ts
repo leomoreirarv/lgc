@@ -1,15 +1,15 @@
-import ViewBuilder from '../../ViewBuilder/ViewBuilder.class';
-import { SortOrder } from '../../enums/SortOrder.enum';
-import IScope from '../../IScope';
-import { SortType } from '../../enums/SortType.enum';
-import { BlogEvents } from '../../enums/BlogEvents.enum';
+import ViewBuilder from '../ViewBuilder/ViewBuilder.class';
+import { SortOrder } from '../../../enums/SortOrder.enum';
+import IScope from '../../../IScope';
+import { SortType } from '../../../enums/SortType.enum';
+import { BlogEvents } from '../../../enums/BlogEvents.enum';
 
 export default class SortView extends ViewBuilder {
   scope: IScope;
   sortOrder: SortOrder = SortOrder.desc;
 
   constructor(_scope: IScope) {
-    super('components/Sort/sortview.template.html', '#sortGroup', _scope);
+    super('views/factories/Sort/sortview.template.html', '#sortGroup', _scope);
     this.scope = _scope;
   }
 
