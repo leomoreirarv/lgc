@@ -1,22 +1,65 @@
 import { IPage } from './../IPage';
-import IScope from '../../../IScope';
+import IScope, { IComment } from '../../../IScope';
 import PostDetailView from '../../factories/PostDetail/PostDetailView.class';
 import { IRoute } from '../../../helper/IRoute';
+import PostService from '../../../services/Post/PostService.class';
+import { IPost } from '../../factories/PostList/IPost';
+import { cpus } from 'os';
+import PostComment from '../../factories/PostComment/PostCommentView.class';
 export default class PostPage implements IPage {
 
   scope: IScope;
-  detail: CustomEventInit<IRoute>;
+  detail: IRoute;
 
-  constructor(_scope: IScope, ) {
+  constructor(_scope: IScope) {
     this.scope = _scope;
   }
 
-  async init(_detail: CustomEventInit<IRoute> = {}) {
+  async init(_detail: IRoute = null) {
     this.detail = _detail;
-    console.log(this.detail);
-    const postDetailView = new PostDetailView(this.scope);
-    await postDetailView.init();
 
-    document.title = this.scope.pageTitle;
+    if (this.detail) {
+      await this._loadPost(this.detail.data.id).then(async selected => {
+        this.scope = Object.assign(this.scope, { selected });
+      });
+
+      await this._loadComments(this.detail.data.id).then(selectedComments => {
+        let nestedComments: IComment[] = [];
+
+        selectedComments.forEach(comment => {
+          if (comment.parent_id === null) {
+            nestedComments.push(comment);
+          }
+        });
+
+        selectedComments.forEach(comment => {
+          if (comment.parent_id !== null) {
+            const parent = nestedComments.filter(c => c.id === comment.parent_id)[0];
+            if (parent) {
+              parent.nested.push(comment);
+            }
+          }
+        });
+
+        this.scope = Object.assign(this.scope, { selectedComments: nestedComments });
+      });
+
+      const postDetailView = new PostDetailView(this.scope);
+      const postComment = new PostComment(this.scope);
+      await postDetailView.init();
+      postComment.init();
+
+      document.title = this.scope.pageTitle;
+    }
+  }
+
+  private async _loadPost(id: number): Promise<IPost> {
+    return await PostService.loadAPost(id).then(response => response);
+  }
+
+  private async _loadComments(id: number): Promise<IComment[]> {
+    return await PostService.loadAPostComments(id).then(response => response.map(res => {
+      return Object.assign(res, { nested: [] });
+    }));
   }
 }

@@ -6,12 +6,16 @@ import Router from './helper/Router.class';
 import { Routes } from './enums/Routes.emum';
 import IScope from './IScope';
 
-const scope: IScope = {
+
+(window as any).__scope__ = <IScope>{
   pageTitle: 'LetsGetChecked',
   pageFooter: 'LetsGetChecked (C) Technical Assestment by Leonardo Moreira',
   posts: [],
-  selected: null
+  selected: null,
+  selectedComments: []
 };
+
+const scope: IScope = (window as any).__scope__;
 
 const mainPage = new MainPage(scope);
 const postPage = new PostPage(scope);
@@ -21,7 +25,7 @@ const router = new Router();
 router.add({
   route: Routes.MAIN,
   path: '/#',
-  data: {},
+  data: null,
   page: mainPage,
   isDefault: true
 });
@@ -29,7 +33,7 @@ router.add({
 router.add({
   route: Routes.POST,
   path: '/#/post',
-  data: {},
+  data: null,
   page: postPage,
   isDefault: false
 });

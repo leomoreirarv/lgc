@@ -1,3 +1,4 @@
+import { IPost } from '../../factories/PostList/IPost';
 import IScope from '../../../IScope';
 import MainView from '../../factories/Main/MainView.class';
 import SortView from '../../factories/Sort/SortView.class';
@@ -9,40 +10,33 @@ import { IRoute } from '../../../helper/IRoute';
 
 export default class MainPage implements IPage {
   scope: IScope;
-  detail: CustomEventInit<IRoute>;
+  detail: IRoute;
 
   constructor(_scope: IScope, ) {
     this.scope = _scope;
   }
 
-  async init(_detail: CustomEventInit<IRoute> = {}) {
+  async init(_detail: IRoute = null) {
     this.detail = _detail;
-    this.scope = Object.assign(this.scope, await this._scopeBuilder());
+    await this._loadAllPosts().then(async posts => {
+      this.scope = Object.assign(this.scope, { posts });
 
-    const mainView = new MainView(this.scope);
-    const sortView = new SortView(this.scope);
-    const postView = new PostListView(this.scope);
+      const mainView = new MainView(this.scope);
+      const sortView = new SortView(this.scope);
+      const postView = new PostListView(this.scope);
 
-    await mainView.init();
-    await sortView.init();
-    await postView.init();
+      await mainView.init();
+      await sortView.init();
+      await postView.init();
 
-    document.title = this.scope.pageTitle;
-
-    window.addEventListener(BlogEvents.POSTISTUPDATE, (e: CustomEvent) => {
-      postView.templateLoader(e.detail);
+      document.title = this.scope.pageTitle;
+      window.addEventListener(BlogEvents.POSTISTUPDATE, (e: CustomEvent) => {
+        postView.templateLoader(e.detail);
+      });
     });
   }
 
-  private async _scopeBuilder() {
-    return <IScope>{
-      pageTitle: 'LetsGetChecked',
-      pageFooter: 'LetsGetChecked (C) Technical Assestment by Leonardo Moreira',
-      posts: await this._loadAllPosts()
-    };
-  }
-
-  private async _loadAllPosts() {
+  private async _loadAllPosts(): Promise<IPost[]> {
     return await PostService.loadAllPosts().then(response => response);
   }
 

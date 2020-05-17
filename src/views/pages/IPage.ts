@@ -3,6 +3,6 @@ import IScope from '../../IScope';
 
 export interface IPage {
   scope: IScope;
-  detail: CustomEventInit<IRoute>;
-  init(detail: CustomEventInit<IRoute>): void;
+  detail: IRoute;
+  init(detail: IRoute): void;
 }

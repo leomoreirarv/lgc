@@ -3,8 +3,19 @@
   </nav>
   <main class="flex-shrink-0 container-fluid">
     <div class="row">
-      <section class="col-12">
-        
+      <section class="col-8 offset-2 mt-4">
+        <h1>${scope.selected.title} <span class="font-weight-lighter">by ${scope.selected.author}</span></h1>
+        <p>${scope.selected.publish_date}</p>
+        <hr>
+        <p class="font-weight-lighter font-italic">${scope.selected.description}</p>
+        <br>
+        ${scope.selected.content}
+      </section>
+    </div>
+    <div class="row">
+      <section class="col-8 offset-2 mt-4">
+        <h3>Comments</h3>
+        <div id="postCommentsList"></div>
       </section>
     </div>
   </main>
