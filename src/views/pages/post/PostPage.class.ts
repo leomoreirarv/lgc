@@ -5,6 +5,8 @@ import { IRoute } from '../../../helper/IRoute';
 import PostService from '../../../services/Post/PostService.class';
 import { IPost } from '../../factories/PostList/IPost';
 import PostComment from '../../factories/PostComment/PostCommentView.class';
+import CommentForm from '../../factories/CommentForm/CommentFormView.class';
+import { BlogEvents } from '../../../enums/BlogEvents.enum';
 export default class PostPage implements IPage {
 
   scope: IScope;
@@ -28,15 +30,30 @@ export default class PostPage implements IPage {
 
       const postDetailView = new PostDetailView(this.scope);
       const postComment = new PostComment(this.scope.selectedComments);
+      const commentForm = new CommentForm(this.scope.selected);
 
       await postDetailView.init();
+      await commentForm.init();
       await postComment.init();
 
       document.title = this.scope.pageTitle;
+      this.postCommentsUpdateListener(postComment);
     }
+
+  }
+
+  private postCommentsUpdateListener(postComment: PostComment) {
+    window.addEventListener(BlogEvents.ONCOMMENTSUPDATE, async () => {
+      await this._loadComments(this.detail.data.id).then(selectedComments => {
+        this._nestedCommentdsBuilder(selectedComments);
+        postComment = new PostComment(this.scope.selectedComments);
+        postComment.init();
+      });
+    });
   }
 
   private _nestedCommentdsBuilder(selectedComments: IComment[]) {
+    selectedComments.sort((a , b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
     let nestedComments: IComment[] = [];
     selectedComments.forEach(comment => {
       if (comment.parent_id === null) {

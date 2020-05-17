@@ -1,7 +1,7 @@
 import ViewBuilder from '../ViewBuilder/ViewBuilder.class';
 
 export default class PostComment extends ViewBuilder {
-  constructor(scope: any[] = [], target: string = '#postCommentsList', isList: boolean = true) {
+  constructor(scope: Object, target: string = '#postCommentsList', isList: boolean = true) {
     super('views/factories/PostComment/postcommentview.template.html', target, scope, isList);
   }
 
