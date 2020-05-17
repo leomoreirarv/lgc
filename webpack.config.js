@@ -7,6 +7,7 @@ const PROD = path.resolve(__dirname, 'dist');
 
 module.exports = {
   context: SOURCE,
+  mode: 'development',
   entry: [
     './index.ts'
   ],
