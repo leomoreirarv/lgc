@@ -30,7 +30,7 @@ export default class PostPage implements IPage {
 
       const postDetailView = new PostDetailView(this.scope);
       const postComment = new PostComment(this.scope.selectedComments);
-      const commentForm = new CommentForm(this.scope.selected);
+      const commentForm = new CommentForm('#postCommentForm', null, this.scope.selected.id);
 
       await postDetailView.init();
       await commentForm.init();

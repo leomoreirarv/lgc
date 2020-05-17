@@ -4,8 +4,13 @@ import PostService from '../../../services/Post/PostService.class';
 import { BlogEvents } from '../../../enums/BlogEvents.enum';
 
 export default class CommentForm extends ViewBuilder {
-  constructor(scope: Object, target: string = '#postCommentForm') {
-    super('views/factories/CommentForm/commentformview.template.html', target, scope);
+  parentId: number;
+  postId: number;
+
+  constructor(target: string, _parentId: number = null, _postId: number) {
+    super('views/factories/CommentForm/commentformview.template.html', target);
+    this.parentId = _parentId;
+    this.postId = _postId;
   }
 
   async init() {
@@ -27,25 +32,28 @@ export default class CommentForm extends ViewBuilder {
 
       if (formValidity) {
         const commentData: ICommentForm = {
-          parent_id: null,
+          parent_id: this.parentId,
           user: inputUser.value,
           date: (new Date()).toISOString().split('T')[0],
           content: inputComment.value
         };
 
-        await PostService.addCommentAtPost((this.scope as any).id, commentData).then(data => {
+        await PostService.addCommentAtPost(this.postId, commentData).then(data => {
           const eventData: CustomEventInit<any> = data;
           window.dispatchEvent(new CustomEvent<any>(BlogEvents.ONCOMMENTSUPDATE, eventData));
 
-          inputUser.classList.remove('is-valid');
-          inputUser.value = '';
-
-          inputComment.classList.remove('is-valid');
-          inputComment.value = '';
+          this.formCleanup(inputUser, inputComment);
         });
 
       }
     });
+  }
+
+  private formCleanup(inputUser: HTMLInputElement, inputComment: HTMLTextAreaElement) {
+    inputUser.classList.remove('is-valid');
+    inputUser.value = '';
+    inputComment.classList.remove('is-valid');
+    inputComment.value = '';
   }
 
   private checkValidityForm(form: HTMLFormElement, inputUser: HTMLInputElement, inputComment: HTMLTextAreaElement) {

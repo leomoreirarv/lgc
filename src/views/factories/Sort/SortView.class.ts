@@ -20,9 +20,11 @@ export default class SortView extends ViewBuilder {
 
 
   private startClickListeners() {
-    const btnSortByDate = document.querySelector('#sortByDate');
-    const btnSortByAuthor = document.querySelector('#sortByAuthor');
-    const btnSortByTitle = document.querySelector('#sortByTitle');
+    const btnSortByDate = <HTMLButtonElement>document.querySelector('#sortByDate');
+    const btnSortByAuthor = <HTMLButtonElement>document.querySelector('#sortByAuthor');
+    const btnSortByTitle = <HTMLButtonElement>document.querySelector('#sortByTitle');
+
+    this.sortInit(SortType.date, btnSortByDate);
 
     btnSortByDate.addEventListener('click', this._btnSortClickHandler.bind(this, SortType.date));
     btnSortByAuthor.addEventListener('click', this._btnSortClickHandler.bind(this, SortType.author));
@@ -56,14 +58,18 @@ export default class SortView extends ViewBuilder {
   }
 
   private _btnSortClickHandler(sortType: SortType, event: MouseEvent) {
+    const targetButton = <HTMLButtonElement>event.target;
+    this.sortInit(sortType, targetButton);
+  }
+
+  private sortInit(sortType: SortType, targetButton: HTMLButtonElement) {
     this.sortOrder === SortOrder.desc ? this.sortDesc(sortType) : this._sortByDateAsc(sortType);
-    this.buttonsStyle(event);
+    this.buttonsStyle(targetButton);
     window.dispatchEvent(new CustomEvent<IScope>(BlogEvents.POSTISTUPDATE, { detail: this.scope }));
     this.sortOrder === SortOrder.desc ? this.sortOrder = SortOrder.asc : this.sortOrder = SortOrder.desc;
   }
 
-  private buttonsStyle(event: MouseEvent) {
-    const targetButton = <HTMLElement>event.target;
+  private buttonsStyle(targetButton: HTMLButtonElement) {
     targetButton.parentElement.querySelectorAll('button').forEach(b => {
       const i: HTMLElement = b.querySelector('span.fa');
       i.classList.add('d-none');
