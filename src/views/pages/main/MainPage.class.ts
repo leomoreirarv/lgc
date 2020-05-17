@@ -23,7 +23,7 @@ export default class MainPage implements IPage {
 
       const mainView = new MainView(this.scope);
       const sortView = new SortView(this.scope);
-      const postView = new PostListView(this.scope);
+      const postView = new PostListView(this.scope.posts);
 
       await mainView.init();
       await sortView.init();
@@ -31,7 +31,7 @@ export default class MainPage implements IPage {
 
       document.title = this.scope.pageTitle;
       window.addEventListener(BlogEvents.POSTISTUPDATE, (e: CustomEvent) => {
-        postView.templateLoader(e.detail);
+        postView.templateLoader(e.detail.posts);
       });
     });
   }

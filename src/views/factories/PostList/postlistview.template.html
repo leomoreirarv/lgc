@@ -1,16 +1,10 @@
-${Object.values(scope.posts).map(post =>
-`<div class="card mb-3">
-  <div class="card-header">${post.publish_date}</div>
+<div class="card mb-3">
+  <div class="card-header">${scope.publish_date}</div>
   <div class="card-body">
-    <h5 class="card-title">${post.title}</h5>
-    <h6 class="card-subtitle">${post.author}</h6>
-    <p class="card-text">${post.description}</p>
-    <a 
-      href="#/post/${post.slug}" 
-      onclick="javascript: return false;"
-      blog-data-id="${post.id}" 
-      blog-data-slug="${post.slug}"
-      class="card-link">View Post</a>
+    <h5 class="card-title">${scope.title}</h5>
+    <h6 class="card-subtitle">${scope.author}</h6>
+    <p class="card-text">${scope.description}</p>
+    <a href="#/post/${scope.slug}" onclick="javascript: return false;" blog-data-id="${scope.id}"
+      blog-data-slug="${scope.slug}" class="card-link">View Post</a>
   </div>
-</div>`
-).join('')}
+</div>

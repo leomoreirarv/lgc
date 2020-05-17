@@ -4,8 +4,8 @@ import { Routes } from '../../../enums/Routes.emum';
 import { IRoute } from '../../../helper/IRoute';
 
 export default class PostListView extends ViewBuilder {
-  constructor(scope: Object = { posts: [] }) {
-    super('views/factories/PostList/postlistview.template.html', '#postsList', scope);
+  constructor(scope: Object = {}) {
+    super('views/factories/PostList/postlistview.template.html', '#postsList', scope, true);
   }
 
   async init() {

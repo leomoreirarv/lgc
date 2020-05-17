@@ -1,7 +1,8 @@
 <div class="card mb-3">
-  <div class="card-header">comment.date - comment.user</div>
+  <div class="card-header">${scope.date} - ${scope.user}</div>
   <div class="card-body">
-    <p class="card-text">comment.content</p>
+    <p class="card-text">${scope.content}</p>
     <a href="#" class="card-link">Reply this comment</a>
+    <div class="mt-4" id="commentsReplies-${scope.id}"></div>
   </div>
 </div>

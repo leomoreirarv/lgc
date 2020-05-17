@@ -1,10 +1,12 @@
 export default abstract class TemplateService {
   static url: string;
   static scope: Object;
+  static isList: boolean;
 
-  public static init(_url: string, _scope: Object) {
+  public static init(_url: string, _scope: Object, _isList: boolean = false) {
     this.url = _url;
     this.scope = _scope;
+    this.isList = _isList;
     return this;
   }
 
@@ -14,10 +16,17 @@ export default abstract class TemplateService {
       .then(result => this._processHTML(result));
   }
 
-  private static _processHTML(_data: string): string {
-    return (function(scope: Object, template: string) {
-      'use strict';
+  private static _processHTML(_templateRaw: string): string {
+    const templateBuild = (scope: Object, template: string) => {
       return eval('`' + template + '`');
-    })(this.scope, _data);
+    };
+
+    if (this.isList) {
+      let templateProcessed = '';
+      templateProcessed += Object.keys(this.scope).map(key => templateBuild.bind(null, (this.scope as any)[key], _templateRaw).call()).join('');
+      return templateProcessed;
+    }
+
+    return templateBuild.bind(null, this.scope, _templateRaw).call();
   }
 }

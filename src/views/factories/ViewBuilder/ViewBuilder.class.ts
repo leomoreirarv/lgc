@@ -5,11 +5,13 @@ export default abstract class ViewBuilder {
   scope: Object;
   template: string;
   target: string;
+  isList: boolean;
 
-  constructor(_template: string, _target: string, _scope: Object = {}) {
+  constructor(_template: string, _target: string, _scope: Object | any[] = {}, _isList: boolean = false) {
     this.scope = _scope;
     this.template = _template;
     this.target = _target;
+    this.isList = _isList;
   }
 
   public async init() {
@@ -20,7 +22,7 @@ export default abstract class ViewBuilder {
     return new Promise((resolve, reject) => {
       try {
         TemplateService
-          .init(this.template, Object.assign(this.scope, newScope))
+          .init(this.template, Object.assign(this.scope, newScope), this.isList)
           .template()
           .then((template) => {
             resolve();

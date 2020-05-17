@@ -45,9 +45,10 @@ export default class PostPage implements IPage {
       });
 
       const postDetailView = new PostDetailView(this.scope);
-      const postComment = new PostComment(this.scope);
+      const postComment = new PostComment(this.scope.selectedComments);
+
       await postDetailView.init();
-      postComment.init();
+      await postComment.init();
 
       document.title = this.scope.pageTitle;
     }
