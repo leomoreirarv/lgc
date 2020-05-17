@@ -4,7 +4,6 @@ import PostDetailView from '../../factories/PostDetail/PostDetailView.class';
 import { IRoute } from '../../../helper/IRoute';
 import PostService from '../../../services/Post/PostService.class';
 import { IPost } from '../../factories/PostList/IPost';
-import { cpus } from 'os';
 import PostComment from '../../factories/PostComment/PostCommentView.class';
 export default class PostPage implements IPage {
 
@@ -24,24 +23,7 @@ export default class PostPage implements IPage {
       });
 
       await this._loadComments(this.detail.data.id).then(selectedComments => {
-        let nestedComments: IComment[] = [];
-
-        selectedComments.forEach(comment => {
-          if (comment.parent_id === null) {
-            nestedComments.push(comment);
-          }
-        });
-
-        selectedComments.forEach(comment => {
-          if (comment.parent_id !== null) {
-            const parent = nestedComments.filter(c => c.id === comment.parent_id)[0];
-            if (parent) {
-              parent.nested.push(comment);
-            }
-          }
-        });
-
-        this.scope = Object.assign(this.scope, { selectedComments: nestedComments });
+        this._nestedCommentdsBuilder(selectedComments);
       });
 
       const postDetailView = new PostDetailView(this.scope);
@@ -52,6 +34,24 @@ export default class PostPage implements IPage {
 
       document.title = this.scope.pageTitle;
     }
+  }
+
+  private _nestedCommentdsBuilder(selectedComments: IComment[]) {
+    let nestedComments: IComment[] = [];
+    selectedComments.forEach(comment => {
+      if (comment.parent_id === null) {
+        nestedComments.push(comment);
+      }
+    });
+    selectedComments.forEach(comment => {
+      if (comment.parent_id !== null) {
+        const parent = nestedComments.filter(c => c.id === comment.parent_id)[0];
+        if (parent) {
+          parent.nested.push(comment);
+        }
+      }
+    });
+    this.scope = Object.assign(this.scope, { selectedComments: nestedComments });
   }
 
   private async _loadPost(id: number): Promise<IPost> {
